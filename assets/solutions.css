@@ -31,3 +31,23 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   
 main .crumbs{display:flex;flex-wrap:wrap;gap:12px;padding-top:20px}main .subnav{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}main .subnav a{padding:10px 14px;border-radius:8px;border:1px solid var(--comp-line)}main .subnav [aria-current="page"]{font-weight:750;border:2px solid var(--comp-link)}main .hero{padding:48px 0}main .hero h1{font-size:clamp(2rem,5vw,3.3rem)}main .detail{padding:42px 0}main .detail ul,main .detail ol{line-height:1.7;padding-left:1.5em}main .detail li{margin-bottom:.45em}main .tile p:last-child{margin-bottom:0}main .detail h3{margin-top:1.2em}main .tile h3{margin-top:0}main .detail+ .detail{padding-top:12px}
+
+/* Pathway cards: use the shared Skunkworks motion tokens and native links. */
+main .pathway-card{padding:0;display:flex;flex-direction:column;min-width:0;border-radius:14px}
+main a.pathway-tile{display:flex;flex-direction:column;flex:1;padding:27px;text-decoration:none;border-radius:14px 14px 0 0;color:var(--comp-ink)}
+main .pathway-tile p{margin-bottom:20px}
+main .pathway-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;color:var(--comp-link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+main .pathway-arrow{display:inline-block;text-decoration:none}
+main .pathway-links{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--comp-line);padding:4px 27px}
+main .pathway-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+main .pathway-card:focus-within{border-color:var(--comp-link)}
+@media(hover:hover){main .pathway-card:hover{border-color:var(--comp-link)}}
+@media(prefers-reduced-motion:no-preference){
+  main .pathway-card{transition:transform var(--sk-motion-duration-standard,160ms) var(--sk-motion-ease-standard,cubic-bezier(.2,0,.2,1)),border-color var(--sk-motion-duration-standard,160ms)}
+  main .pathway-arrow{transition:transform var(--sk-motion-duration-standard,160ms) var(--sk-motion-ease-standard,cubic-bezier(.2,0,.2,1))}
+  main .pathway-tile:focus-visible .pathway-arrow{transform:translateX(4px)}
+  @media(hover:hover){main .pathway-card:hover{transform:translateY(-4px)}main .pathway-tile:hover .pathway-arrow{transform:translateX(4px)}}
+  main .pathway-tile:active .pathway-arrow{transform:translateX(1px)}
+}
+@media(prefers-reduced-motion:reduce){main .pathway-card,main .pathway-arrow{transition:none;transform:none}}
+@media(forced-colors:active){main .pathway-card:focus-within{border-color:Highlight}}
