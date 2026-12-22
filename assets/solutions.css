@@ -1,0 +1,33 @@
+
+    /* Layout only: the Academy shared design system owns colours, type and controls. */
+    html{scroll-behavior:smooth}body{margin:0} .wrap{max-width:1120px;margin:auto;padding:0 24px}
+    .top .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.top nav{display:flex;gap:18px;flex-wrap:wrap}
+    .hero{padding:90px 0 74px}.eyebrow{font-weight:750;text-transform:uppercase;letter-spacing:.11em;font-size:.77rem}
+    h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.09;max-width:860px;margin:17px 0 24px}h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.2;margin:0 0 20px}
+    p{max-width:820px}.lede{font-size:1.22rem;max-width:770px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    section{padding:72px 0;scroll-margin-top:65px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+    .tile{padding:27px}.tile h3{margin:0 0 9px;font-size:1.25rem}.tag{display:inline-block;padding:5px 12px;font-size:.78rem;font-weight:750;margin-bottom:17px}
+    .markets{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0}.market{padding:9px 13px;font-weight:650}.notice{padding:20px 24px;margin-top:25px}footer{padding:28px 0}
+    @media(max-width:680px){.hero{padding:65px 0 55px}.grid{grid-template-columns:1fr}section{padding:54px 0}.top nav{gap:12px}}
+  
+
+    /* Contrast contract: scoped to this page, with Academy assets remaining the design source. */
+    :root{--comp-page:#ffffff;--comp-surface:#f3f6fa;--comp-ink:#172235;--comp-muted:#42516a;--comp-line:#cbd5e1;--comp-link:#124cb5;--comp-action:#164cb1;--comp-action-text:#ffffff;--comp-focus:#f59e0b}
+    @media(prefers-color-scheme:dark){:root{--comp-page:#0c1422;--comp-surface:#192638;--comp-ink:#f4f7fc;--comp-muted:#d1dbea;--comp-line:#50617a;--comp-link:#a6c8ff;--comp-action:#a6c8ff;--comp-action-text:#081427;--comp-focus:#ffbf47}}
+    body{background:var(--comp-page);color:var(--comp-ink)}
+    main .hero,main section{background:var(--comp-page);color:var(--comp-ink)}
+    main .hero,main section.contact{background:var(--comp-surface)}
+    main h1,main h2,main h3,main strong{color:var(--comp-ink)}
+    main p,main .intro,main .lede,main .tile p,main .notice,main .eyebrow{color:var(--comp-muted)}
+    main .tile,main [data-sk-component="card"]{background:var(--comp-surface);border:1px solid var(--comp-line);border-radius:14px;color:var(--comp-ink)}
+    main .market,main .tag{background:var(--comp-surface);border:1px solid var(--comp-line);border-radius:9px;color:var(--comp-ink)}
+    main .notice{background:var(--comp-surface);border-left:4px solid var(--comp-link);border-radius:6px}
+    main a:not([data-sk-component="button"]){color:var(--comp-link);text-decoration-thickness:2px;text-underline-offset:3px}
+    main [data-sk-component="button"][data-variant="primary"]{background:var(--comp-action);border:2px solid var(--comp-action);color:var(--comp-action-text);border-radius:10px;padding:12px 20px;font-weight:700;text-decoration:none}
+    main [data-sk-component="button"][data-variant="secondary"]{background:transparent;border:2px solid var(--comp-link);color:var(--comp-link);border-radius:10px;padding:12px 20px;font-weight:700;text-decoration:none}
+    main a:focus-visible{outline:3px solid var(--comp-focus);outline-offset:4px}
+    main p{line-height:1.7}main .tile p{line-height:1.65}
+    @media(forced-colors:active){main .tile,main .market,main .tag{border:1px solid CanvasText}main [data-sk-component="button"]{border:2px solid ButtonText}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  
+main .crumbs{display:flex;flex-wrap:wrap;gap:12px;padding-top:20px}main .subnav{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}main .subnav a{padding:10px 14px;border-radius:8px;border:1px solid var(--comp-line)}main .subnav [aria-current="page"]{font-weight:750;border:2px solid var(--comp-link)}main .hero{padding:48px 0}main .hero h1{font-size:clamp(2rem,5vw,3.3rem)}main .detail{padding:42px 0}main .detail ul,main .detail ol{line-height:1.7;padding-left:1.5em}main .detail li{margin-bottom:.45em}main .tile p:last-child{margin-bottom:0}main .detail h3{margin-top:1.2em}main .tile h3{margin-top:0}main .detail+ .detail{padding-top:12px}
