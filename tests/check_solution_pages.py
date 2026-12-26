@@ -57,3 +57,40 @@ for slug in SLUGS:
                 assert target.is_file(), (path, anchor)
         assert (ROOT / "assets/solutions.css").is_file()
 print("PASS: 4 homepage tiles, 12 programme pages, canonical URLs, navigation and internal destinations")
+
+
+PATHWAYS = ("tech-plus", "a-plus", "network-plus", "security-plus")
+FOUNDATIONS = "/solutions/it-foundations-support/"
+overview = Page(ROOT / FOUNDATIONS.strip("/") / "index.html")
+pathway_tiles = [a for a in overview.anchors if "pathway-tile" in a.get("class", "").split()]
+assert len(pathway_tiles) == len(PATHWAYS)
+assert {a["href"] for a in pathway_tiles} == {FOUNDATIONS + slug + "/" for slug in PATHWAYS}
+overview_links = {a.get("href") for a in overview.anchors}
+for slug in PATHWAYS:
+    base = FOUNDATIONS + slug + "/"
+    routes = {base, base + "support/", base + "documentation/"}
+    assert routes <= overview_links
+    for route in routes:
+        path = ROOT / route.strip("/") / "index.html"
+        page = Page(path)
+        assert page.canonicals == [DOMAIN + route], path
+        assert page.titles == page.h1s == 1, path
+        assert len([a for a in page.anchors if a.get("aria-current") == "page" and a.get("href") == route]) == 1, path
+        hrefs = {a.get("href") for a in page.anchors}
+        assert routes <= hrefs and FOUNDATIONS in hrefs, path
+        for anchor in page.anchors:
+            url = urlsplit(anchor.get("href", ""))
+            if not url.scheme and url.path.startswith("/"):
+                target = ROOT / url.path.lstrip("/")
+                if target.is_dir():
+                    target /= "index.html"
+                assert target.is_file(), (path, anchor)
+        assert "academy-navigation.js" in path.read_text(encoding="utf-8"), path
+    for category in ("support", "documentation"):
+        programme_page = Page(ROOT / FOUNDATIONS.strip("/") / category / "index.html")
+        assert base + category + "/" in {a.get("href") for a in programme_page.anchors}
+css = (ROOT / "assets/solutions.css").read_text(encoding="utf-8")
+assert "prefers-reduced-motion:no-preference" in css
+assert "prefers-reduced-motion:reduce" in css
+assert ".pathway-tile:focus-visible" in css
+print("PASS: 4 clickable pathway cards, 12 pathway pages, direct support/documentation links, SEO, navigation, and motion rules")
